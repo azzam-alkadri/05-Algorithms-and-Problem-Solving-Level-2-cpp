@@ -1,0 +1,76 @@
+#include <iostream>  
+#include <string>    
+#include <cstdlib>   
+#include <ctime>     
+
+using namespace std;
+
+
+
+
+
+
+int RandomNumber(int From, int To)
+{
+    int randNum = rand() % (To - From + 1) + From;
+    return randNum;
+}
+
+
+void FillArrayWithRandomNumbers(int arr[100], int& arrLength)
+{
+    cout << "\nEnter number of elements:\n";
+    cin >> arrLength;
+
+    for (int i = 0; i < arrLength; i++)
+        arr[i] = RandomNumber(1, 100);
+}
+
+
+
+void PrintArray(int arr[100], int arrLength)
+{
+    cout << "{ ";
+    for (int i = 0; i < arrLength; i++)
+    {
+        cout << arr[i] << " ";
+
+    }
+    cout << " }";
+    cout << "\n";
+}
+
+int OddCount(int arr[100], int arrLength)
+{
+    int Counter = 0;
+    for (int i = 0; i < arrLength; i++)
+    {
+
+        if (arr[i] % 2 != 0)
+        {
+            Counter++;
+        }
+    }
+
+    return Counter;
+}
+
+
+
+int main() {
+    srand((unsigned)time(NULL));
+
+    int arr[100];
+    int arrLength = 0;
+    
+    FillArrayWithRandomNumbers(arr, arrLength);
+
+    cout << "\nArray  elements:\n";
+    PrintArray(arr, arrLength);
+
+    cout << "\nOdd Numbers count is: ";
+    cout << OddCount(arr, arrLength) << endl;
+   
+
+    return 0;
+}

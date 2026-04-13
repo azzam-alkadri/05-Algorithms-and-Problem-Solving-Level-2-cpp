@@ -1,0 +1,63 @@
+#include <iostream>  
+#include <string>    
+#include <cstdlib>   
+#include <ctime>     
+
+using namespace std;
+
+int ReadNumber()
+{
+    int Number;
+    cout << "\nPlease enter a number ?\n";
+    cin >> Number;
+    return Number;
+}
+
+
+
+
+void AddArrayElement(int arr[100],int& arrLength)
+{
+   bool AddMore = true;
+    
+    
+
+    do {
+        arr[arrLength] = ReadNumber();
+        cout << "\nDo you want to add more numbers? [0]:No,[1]:yes? ";
+        cin >> AddMore;
+        arrLength++;
+    } while (AddMore );
+    
+}
+
+
+
+void PrintArray(int arr[100], int arrLength)
+{
+    cout << "{ ";
+    for (int i = 0; i < arrLength; i++)
+    {
+        cout << arr[i] << " ";
+
+    }
+    cout << " }";
+    cout << "\n";
+}
+
+int main() {
+
+   
+
+    int arr[100];
+    int arrLength=0;
+
+    AddArrayElement(arr, arrLength);
+
+    cout << "\nArray Length: " << arrLength << endl;
+    cout << "Array elements: ";
+   
+    PrintArray(arr, arrLength);
+
+    return 0;
+}
